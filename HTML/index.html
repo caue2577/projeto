@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preencher Dados - Check-List Resíduo</title>
+    <link rel="shortcut icon" href="bunge-icon.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        img {
+            width: 250px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-form-container {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            max-width: 90%;
+        }
+
+        .input-form-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-form-container div {
+            margin-bottom: 15px;
+        }
+
+        .input-form-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-form-container input[type="text"],
+        .input-form-container input[type="date"],
+        .input-form-container select {
+            /* Adicionado para estilizar o select */
+            width: calc(100% - 22px);
+            /* Ajuste para padding e border */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .input-form-container button {
+            background-color: #006dd3;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: block;
+            width: 100%;
+            transition: 0.8s;
+        }
+
+        .input-form-container button:hover {
+            background-color: #0026ff;
+            transition: 0.8s;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!--CRIADO POR CAUÊ SOUZA DE LIMA-->
+    <!--JOVEM APRENDIZ FATURAMENTO-->
+
+
+    <div class="input-form-container">
+        <img src="bunge.jpg" alt="">
+        <h2>Preencher Dados do Check-List</h2>
+
+
+        <br>
+  
+
+        <div>
+            <label for="input-transportador">TRANSPORTADOR:</label>
+            <input type="text" id="input-transportador" placeholder="Nome do transportador">
+        </div>
+        <div>
+            <label for="input-placa-veiculo">PLACA DO VEÍCULO:</label>
+            <input type="text" id="input-placa-veiculo" placeholder="Ex: ABC-1234">
+        </div>
+        <div>
+            <label for="input-data">DATA:</label>
+            <input type="date" id="input-data">
+        </div>
+        <div>
+            <label for="input-municipio">MUNICÍPIO:</label>
+            <input type="text" id="input-municipio" placeholder="Nome do município">
+        </div>
+        <div>
+    <label for="input-tipo-residuo">TIPO DE RESÍDUO:</label>
+
+
+    <input
+        type="text"
+        id="input-tipo-residuo"
+        name="input-tipo-residuo"
+        list="opcoesResiduo"
+        required="required"
+        placeholder="Escolha ou digite o tipo de resíduo"
+    >
+
+
+    <datalist id="opcoesResiduo">
+
+        <option value="LIXO INDUSTRIAL (RESÍDUO PARA ATERRO)">
+        <option value="RESIDUO CIVIL">
+        <option value="RESÍDUO DIVERSOS (PODAS DE ARVORÉS, GRAMADOS, LIMPEZA PÁTIO)">
+        <option value="RESÍDUO DE CINZAS">
+        <option value="RESIDUO DE SUCATA">
+        <option value="RESÍDUO DE PLÁSTICO SUJO">
+        <option value="RESÍDUOS- PALLETS">
+        <option value="RESÍDUOS DE PAPEL">
+
+
+        <option value="TERRA CLARIFICANTE">
+        <option value="RESÍDUOS CLASSE I">
+        <option value="RESÍDUOS IBC´s">
+        <option value="RESÍDUOS BOMBONAS E IBC´S">
+        <option value="RESÍDUOS BOMBONAS">
+        <option value="RESÍDUO FOSSA">
+    </datalist>
+</div>
+
+        <div>
+            <label for="input-destino">DESTINO:</label>
+            <input type="text" id="input-destino" placeholder="Local de destino do resíduo">
+        </div>
+        <button onclick="saveAndGenerateChecklist()">Gerar Check-List</button>
+    </div>
+
+ 
+
+    <script>
+
+
+
+
+
+        function setCurrentDate() {
+            const today = new Date();
+            const year = today.getFullYear();
+            let month = today.getMonth() + 1;
+            let day = today.getDate();
+
+            if (month < 10) {
+                month = '0' + month;
+            }
+            if (day < 10) {
+                day = '0' + day;
+            }
+
+            const formattedDate = `${year}-${month}-${day}`;
+            document.getElementById('input-data').value = formattedDate;
+            document.getElementById("input-municipio").value = "Luziânia (GO)";
+        }
+
+        document.addEventListener('DOMContentLoaded', setCurrentDate);
+
+        function preenchimento(){ 
+
+                document.getElementById('terra').value
+                document.getElementById('dms').value
+
+
+
+
+
+
+
+
+        }
+
+        function saveAndGenerateChecklist() {
+            const data = {
+                transportador: document.getElementById('input-transportador').value,
+                placaVeiculo: document.getElementById('input-placa-veiculo').value,
+                data: document.getElementById('input-data').value,
+                municipio: document.getElementById('input-municipio').value,
+                tipoResiduo: document.getElementById('input-tipo-residuo').value,
+                destino: document.getElementById('input-destino').value
+            };
+
+            localStorage.setItem('checklistData', JSON.stringify(data));
+
+            window.location.href = 'checklist.html';
+        }
+    </script>
+</body>
+</html>
