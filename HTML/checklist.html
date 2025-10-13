@@ -151,13 +151,13 @@
                     <td id="td-data" style="width: 25%; height: 20px; font-size: 11px;"><span class="label">DATA:</span></td>
                 </tr>
                 <tr>
-                    <td id="td-municipio" style="height: 20px;font-size: 11px;"><span class="label">MUNICÍPIO:</span></td>
-                    <td colspan="2"></td>
+                    <td id="td-municipio" colspan="3" style="height: 20px;font-size: 11px;"><span class="label">MUNICÍPIO:</span></td>
+              
                 </tr>
                 <tr>
                     <!-- Ambas as ocorrências de "PLACA DO VEÍCULO" serão preenchidas com o mesmo valor -->
-                    <td id="td-placa-veiculo-2" style="height: 20px; font-size: 11px;"><span class="label">PLACA DO VEÍCULO:</span></td>
-                    <td id="td-tipo-residuo" colspan="2" style="height: 20px; font-size: 11px;"><span class="label">TIPO DE RESÍDUO:</span></td>
+
+                    <td id="td-tipo-residuo" colspan="3" style="height: 20px; font-size: 11px;"><span class="label">TIPO DE RESÍDUO:</span></td>
                 </tr>
                  <tr>
                     <td id="td-destino" colspan="3" style="height: 20px; font-size: 11px;"><span class="label">DESTINO:</span></td>
@@ -240,7 +240,7 @@
    
                 document.getElementById('td-transportador').innerHTML = `<span class="label">TRANSPORTADOR:</span> ${data.transportador}`;
                 document.getElementById('td-placa-veiculo-1').innerHTML = `<span class="label">PLACA DO VEÍCULO:</span> ${data.placaVeiculo}`;
-                document.getElementById('td-placa-veiculo-2').innerHTML = `<span class="label">PLACA DO VEÍCULO:</span> ${data.placaVeiculo}`; 
+              
                 
    
                 let formattedDate = '';
@@ -274,6 +274,3 @@
 
 </body>
 </html>
-
-
-
