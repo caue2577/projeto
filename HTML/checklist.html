@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Check-List para Carga de Resíduo - Bunge</title>
-    <link rel="shortcut icon" href="bunge-icon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="/img/bunge-icon.png" type="image/x-icon">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
        
@@ -134,7 +134,7 @@
 
     <div class="button-container no-print">
         <button onclick="window.print()" class="pdf-button">Gerar PDF (Via Impressão)</button>
-        <button onclick="window.location.href='index.html'" class="pdf-button" style="background-color: #6c757d;">Voltar ao Formulário</button>
+        <button onclick="window.location.href='form.html'" class="pdf-button" style="background-color: #6c757d;">Voltar ao Formulário</button>
     </div>
 
     <div class="container" id="conteudo-para-pdf">
@@ -156,6 +156,7 @@
                 </tr>
                 <tr>
                     <!-- Ambas as ocorrências de "PLACA DO VEÍCULO" serão preenchidas com o mesmo valor -->
+                    <td id="td-placa-veiculo-2" style="height: 20px; font-size: 11px;"><span class="label">PLACA DO VEÍCULO:</span></td>
                     <td id="td-tipo-residuo" colspan="2" style="height: 20px; font-size: 11px;"><span class="label">TIPO DE RESÍDUO:</span></td>
                 </tr>
                  <tr>
@@ -273,4 +274,6 @@
 
 </body>
 </html>
+
+
 
